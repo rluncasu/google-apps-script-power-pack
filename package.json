@@ -2,7 +2,7 @@
   "name": "google-apps-script-power-pack",
   "displayName": "Google Apps Script Power Pack",
   "description": "Syntax highlighting and support for Google Apps Script (.gs) files",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "rluncasu",
   "repository": {
     "type": "git",
