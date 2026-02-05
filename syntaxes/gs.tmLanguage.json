@@ -1,0 +1,12 @@
+{
+  "scopeName": "source.gs",
+  "patterns": [
+    {
+      "match": "\\b(CalendarApp|ContactsApp|DataStudioApp|DocumentApp|DriveApp|FormApp|GmailApp|LanguageApp|Maps|Sitemaps|SlidesApp|SpreadsheetApp|UrlFetchApp|Utilities|XmlService|Logger|console|Browser|CacheService|ContentService|HtmlService|Jdbc|LockService|MailApp|PropertiesService|ScriptApp|Session|UserProperties|ScriptProperties)\\b",
+      "name": "support.class.google-apps-script"
+    },
+    {
+      "include": "source.js"
+    }
+  ]
+}

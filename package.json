@@ -1,0 +1,56 @@
+{
+  "name": "google-apps-script-power-pack",
+  "displayName": "Google Apps Script Power Pack",
+  "description": "Syntax highlighting and support for Google Apps Script (.gs) files",
+  "version": "0.0.1",
+  "publisher": "rluncasu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rluncasu/google-apps-script-power-pack"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "icon": "images/icon.png",
+  "main": "./extension.js",
+
+  "contributes": {
+    "commands": [
+       {
+         "command": "google-apps-script.setupTypes",
+         "title": "Google Apps Script: Enable IntelliSense"
+       }
+    ],
+    "languages": [
+      {
+        "id": "google-apps-script",
+        "aliases": [
+          "Google Apps Script",
+          "gas",
+          "gs"
+        ],
+        "extensions": [
+          ".gs"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "google-apps-script",
+        "scopeName": "source.gs",
+        "path": "./syntaxes/gs.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "google-apps-script",
+        "path": "./snippets/snippets.json"
+      }
+    ]
+  }
+}

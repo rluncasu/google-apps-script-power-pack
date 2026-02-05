@@ -1,0 +1,189 @@
+{
+    "onOpen": {
+        "prefix": "onOpen",
+        "body": [
+            "/**",
+            " * The event handler triggered when opening the spreadsheet.",
+            " * @param {Event} e The onOpen event.",
+            " */",
+            "function onOpen(e) {",
+            "  SpreadsheetApp.getUi()",
+            "      .createMenu('${1:Custom Menu}')",
+            "      .addItem('${2:Item Label}', '${3:functionName}')",
+            "      .addToUi();",
+            "}"
+        ],
+        "description": "Trigger fires when the user opens a spreadsheet, document, presentation, or form."
+    },
+    "onEdit": {
+        "prefix": "onEdit",
+        "body": [
+            "/**",
+            " * The event handler triggered when the spreadsheet is modified.",
+            " * @param {Event} e The onEdit event.",
+            " */",
+            "function onEdit(e) {",
+            "  var range = e.range;",
+            "  var sheet = range.getSheet();",
+            "  if (sheet.getName() === '${1:Sheet1}' && range.getColumn() === ${2:1}) {",
+            "    ${0:// code}",
+            "  }",
+            "}"
+        ],
+        "description": "Trigger fires when a user changes the value of any cell in a spreadsheet."
+    },
+    "doGet": {
+        "prefix": "doGet",
+        "body": [
+            "/**",
+            " * Serves HTML as a web app.",
+            " * @param {Event} e The doGet event.",
+            " */",
+            "function doGet(e) {",
+            "  return HtmlService.createHtmlOutput('<b>Hello, world!</b>');",
+            "}"
+        ],
+        "description": "Trigger fires on HTTP GET request to web app."
+    },
+    "doPost": {
+        "prefix": "doPost",
+        "body": [
+            "/**",
+            " * Serves JSON or other content for HTTP POST requests.",
+            " * @param {Event} e The doPost event.",
+            " */",
+            "function doPost(e) {",
+            "  var data = JSON.parse(e.postData.contents);",
+            "  return ContentService.createTextOutput(JSON.stringify({status: 'success'})).setMimeType(ContentService.MimeType.JSON);",
+            "}"
+        ],
+        "description": "Trigger fires on HTTP POST request to web app."
+    },
+    "ss-getActive": {
+        "prefix": "ss:active",
+        "body": "var sheet = SpreadsheetApp.getActiveSheet();",
+        "description": "Get the active sheet."
+    },
+    "ss-getRange": {
+        "prefix": "ss:range",
+        "body": "var range = sheet.getRange(${1:row}, ${2:column}, ${3:numRows}, ${4:numColumns});",
+        "description": "Get a range from the active sheet."
+    },
+    "ss-setValue": {
+        "prefix": "ss:set",
+        "body": "range.setValue('${1:value}');",
+        "description": "Set a value in a range."
+    },
+    "ss-setValues": {
+        "prefix": "ss:setValues",
+        "body": "range.setValues([${1:['row1_col1', 'row1_col2']}, ${2:['row2_col1', 'row2_col2']}]);",
+        "description": "Set a 2D array of values in a range."
+    },
+    "ss-getValues": {
+        "prefix": "ss:getValues",
+        "body": "var values = range.getValues();",
+        "description": "Get values from a range as a 2D array."
+    },
+    "ss-getLastRow": {
+        "prefix": "ss:lastRow",
+        "body": "var lastRow = sheet.getLastRow();",
+        "description": "Get the position of the last row that has content."
+    },
+    "log": {
+        "prefix": "log",
+        "body": "Logger.log(${1:data});",
+        "description": "Log data to the execution transcript."
+    },
+    "drive-createFile": {
+        "prefix": "drive:create",
+        "body": "var file = DriveApp.createFile('${1:filename.txt}', '${2:content}');",
+        "description": "Create a new file in Drive."
+    },
+    "drive-getFolder": {
+        "prefix": "drive:folder",
+        "body": "var folder = DriveApp.getFolderById('${1:folderId}');",
+        "description": "Get a folder by its ID."
+    },
+    "drive-iterator": {
+        "prefix": "drive:iter",
+        "body": [
+            "var files = DriveApp.getFiles();",
+            "while (files.hasNext()) {",
+            "  var file = files.next();",
+            "  Logger.log(file.getName());",
+            "}"
+        ],
+        "description": "Iterate through all files in Drive."
+    },
+    "mail-send": {
+        "prefix": "mail:send",
+        "body": "MailApp.sendEmail('${1:recipient@example.com}', '${2:Subject}', '${3:Body}');",
+        "description": "Send a simple email."
+    },
+    "mail-advanced": {
+        "prefix": "mail:advanced",
+        "body": [
+            "GmailApp.sendEmail('${1:recipient@example.com}', '${2:Subject}', '${3:Body}', {",
+            "  htmlBody: '<b>${4:HTML Body}</b>',",
+            "  attachments: [${5:fileBlob}]",
+            "});"
+        ],
+        "description": "Send an advanced email with HTML body and attachments."
+    },
+    "url-fetch": {
+        "prefix": "http:get",
+        "body": [
+            "var response = UrlFetchApp.fetch('${1:https://api.example.com}');",
+            "var json = JSON.parse(response.getContentText());"
+        ],
+        "description": "Fetch a URL (GET request)."
+    },
+    "url-post": {
+        "prefix": "http:post",
+        "body": [
+            "var options = {",
+            "  'method' : 'post',",
+            "  'contentType': 'application/json',",
+            "  'payload' : JSON.stringify(${1:data})",
+            "};",
+            "var response = UrlFetchApp.fetch('${2:url}', options);"
+        ],
+        "description": "Make a POST request with JSON payload."
+    },
+    "ui-alert": {
+        "prefix": "ui:alert",
+        "body": "SpreadsheetApp.getUi().alert('${1:Message}');",
+        "description": "Show a basic alert dialog."
+    },
+    "ui-prompt": {
+        "prefix": "ui:prompt",
+        "body": [
+            "var ui = SpreadsheetApp.getUi();",
+            "var response = ui.prompt('${1:Title}', '${2:Please enter your name:}', ui.ButtonSet.OK_CANCEL);",
+            "if (response.getSelectedButton() == ui.Button.OK) {",
+            "  var text = response.getResponseText();",
+            "}"
+        ],
+        "description": "Show an input prompt dialog."
+    },
+    "prop-get": {
+        "prefix": "prop:get",
+        "body": "var value = PropertiesService.getScriptProperties().getProperty('${1:KEY}');",
+        "description": "Get a script property."
+    },
+    "prop-set": {
+        "prefix": "prop:set",
+        "body": "PropertiesService.getScriptProperties().setProperty('${1:KEY}', '${2:VALUE}');",
+        "description": "Set a script property."
+    },
+    "util-date": {
+        "prefix": "util:date",
+        "body": "var formattedDate = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), '${1:yyyy-MM-dd}');",
+        "description": "Format a date object used script timezone."
+    },
+    "jdbc-conn": {
+        "prefix": "jdbc:conn",
+        "body": "var conn = Jdbc.getConnection('jdbc:mysql://${1:host}:3306/${2:database}', '${3:user}', '${4:password}');",
+        "description": "Connect to an external database via JDBC."
+    }
+}
