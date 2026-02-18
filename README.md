@@ -2,7 +2,7 @@
 
 Rocket charge your **Google Apps Script (.gs)** development with this all-in-one extension. 
 
-We provide **full syntax highlighting**, **smart completion (IntelliSense)**, and a **comprehensive snippet library** to make writing GAS scripts faster and easier than ever.
+We provide **full syntax highlighting**, **smart completion (IntelliSense)**, **code navigation** (Go to Definition, Find All References), and a **comprehensive snippet library** to make writing GAS scripts faster and easier than ever.
 
 ## ✨ Features
 
@@ -21,6 +21,16 @@ Dozens of built-in snippets for common triggers and services:
 *   **Services**: `DriveApp`, `MailApp`, `UrlFetchApp`, `PropertiesService`
 *   **UI**: `ui:alert`, `ui:prompt`
 *   **Utilities**: Date formatting, JDBC connections, and more.
+
+### 🧭 Code Navigation
+Navigate your GAS projects like a pro — works across all `.gs` files in your workspace.
+
+| Feature | Shortcut (Mac / Windows) | Description |
+| :--- | :--- | :--- |
+| **Go to Definition** | `Cmd+Click` / `Ctrl+Click` or `F12` | Jump to where a function, class, or variable is defined |
+| **Find All References** | `Shift+F12` | See every usage of a symbol across your project |
+| **Document Symbols** | `Cmd+Shift+O` / `Ctrl+Shift+O` | Browse all functions & variables in the current file (Outline & Breadcrumbs) |
+| **Workspace Symbols** | `Cmd+T` / `Ctrl+T` | Search for any symbol across the entire workspace |
 
 ## 🚀 Getting Started
 
